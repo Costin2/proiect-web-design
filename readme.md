@@ -16,11 +16,21 @@ Baza de date a fost creată conform schemei relaționale din Etapa 1 (Exponat, C
 
 
 
-Status 
+Status
 
 \- \[x] Instalare mediul offline (XAMPP)
 
 \- \[x] Configurare depozit Git, .gitignore și README
 
 \- \[x] Pagină "Hello" funcțională cu conexiune PDO la baza de date
+
+\- \[x] Etapa 5: filtrare cu fetch, lightbox, temă light/dark (localStorage), formular cu validare + CSRF + PRG, panou admin cu autentificare, funcționare offline
+
+
+
+\## Cont test administrare
+
+\- Utilizator: `admin`
+
+\- Parolă: `password`
 

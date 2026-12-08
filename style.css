@@ -1,12 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Share+Tech+Mono&display=swap');
-
 :root {
-    --bg-inchis: #050505;       /* Negru profund pentru fundal */
-    --bg-card: #111111;         /* Negru mat pentru carduri */
-    --neon-verde: #00ff41;      /* Verde hacker / Matrix */
-    --text-principal: #e0e0e0;  /* Gri deschis pentru text */
+    --bg-inchis: #050505;
+    --bg-card: #111111;
+    --neon-verde: #00ff41;
+    --text-principal: #e0e0e0;
     --text-secundar: #888888;
     --border-color: #222222;
+}
+
+[data-theme="light"] {
+    --bg-inchis: #f4f6f8;
+    --bg-card: #ffffff;
+    --neon-verde: #007a24;
+    --text-principal: #111827;
+    --text-secundar: #4b5563;
+    --border-color: #d1d5db;
 }
 
 * {
@@ -17,7 +24,7 @@
 
 body {
     background-color: var(--bg-inchis);
-    font-family: 'Inter', sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     color: var(--text-principal);
     line-height: 1.6;
     display: flex;
@@ -26,19 +33,20 @@ body {
 }
 
 h1, h2, h3, .logo {
-    font-family: 'Share Tech Mono', monospace;
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
     color: var(--neon-verde);
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-/* Antet și Navigare */
 header {
     background-color: #000000;
     padding: 20px 50px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     border-bottom: 1px solid var(--neon-verde);
     box-shadow: 0 0 15px rgba(0, 255, 65, 0.15);
     position: sticky;
@@ -46,37 +54,48 @@ header {
     z-index: 100;
 }
 
+[data-theme="light"] header,
+[data-theme="light"] footer {
+    background-color: #e5e7eb;
+}
+
 .logo {
     font-size: 24px;
     text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
 nav a {
     color: var(--text-principal);
     text-decoration: none;
-    margin-left: 30px;
     font-weight: 600;
     font-size: 15px;
     transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
-nav a:hover {
+nav a:hover,
+nav a[aria-current="page"] {
     color: var(--neon-verde);
     text-shadow: 0 0 8px var(--neon-verde);
 }
 
-/* Butoane stil Terminal */
 .buton-neon {
     display: inline-block;
     background-color: transparent;
     color: var(--neon-verde);
-    padding: 12px 28px;
+    padding: 10px 22px;
     text-decoration: none;
     border: 1px solid var(--neon-verde);
     border-radius: 4px;
     font-weight: 600;
-    font-family: 'Share Tech Mono', monospace;
-    transition: all 0.3s ease;
+    font-family: ui-monospace, Consolas, monospace;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
     cursor: pointer;
     text-transform: uppercase;
 }
@@ -84,19 +103,22 @@ nav a:hover {
 .buton-neon:hover {
     background-color: var(--neon-verde);
     color: #000;
-    box-shadow: 0 0 15px var(--neon-verde);
+    transform: translateY(-2px);
 }
 
-/* Secțiunea Hero */
 .hero {
     background: radial-gradient(circle at center, #111 0%, #000 100%);
     text-align: center;
-    padding: 100px 20px;
+    padding: 90px 20px;
     border-bottom: 1px dashed var(--border-color);
 }
 
+[data-theme="light"] .hero {
+    background: radial-gradient(circle at center, #ffffff 0%, #e5e7eb 100%);
+}
+
 .hero h1 {
-    font-size: 3.5rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
     margin-bottom: 15px;
     text-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
 }
@@ -108,26 +130,55 @@ nav a:hover {
     font-family: monospace;
 }
 
-/* 
- * GRID-UL REPARAT (Fără zoom pe prima pagină) 
- * Am fixat cardurile să nu depășească 320px lățime.
- */
-main { flex: 1; }
+main {
+    flex: 1;
+}
 
 .titlu-sectiune {
     text-align: center;
-    margin: 50px 0 30px 0;
+    margin: 40px 0 25px 0;
     font-size: 2rem;
+}
+
+.filtre-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.filtre-bar input,
+.filtre-bar select {
+    padding: 10px 14px;
+    background: var(--bg-card);
+    color: var(--text-principal);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
 }
 
 .colectie-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
-    justify-content: center; /* Le ține pe centru */
+    justify-content: center;
     gap: 30px;
     padding: 20px 40px;
     max-width: 1200px;
     margin: 0 auto 50px auto;
+}
+
+@keyframes aparitie {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .card {
@@ -138,6 +189,7 @@ main { flex: 1; }
     transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
     text-align: center;
     padding-bottom: 25px;
+    animation: aparitie 0.35s ease-out both;
 }
 
 .card:hover {
@@ -170,9 +222,9 @@ main { flex: 1; }
     color: var(--text-secundar);
     margin-bottom: 20px;
     font-size: 0.95rem;
+    padding: 0 15px;
 }
 
-/* Detalii (exponat.php) */
 .detalii-container {
     display: flex;
     flex-wrap: wrap;
@@ -186,7 +238,12 @@ main { flex: 1; }
     border-left: 4px solid var(--neon-verde);
 }
 
-/* Formular Contact */
+.detalii-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
 .form-container {
     background: var(--bg-card);
     padding: 40px;
@@ -201,33 +258,86 @@ form label {
     color: var(--neon-verde);
     margin-bottom: 8px;
     display: block;
-    font-family: 'Share Tech Mono', monospace;
+    font-family: ui-monospace, Consolas, monospace;
 }
 
-form input, form textarea {
+form input,
+form textarea,
+form select {
     width: 100%;
     padding: 12px;
     background-color: #000;
     border: 1px solid var(--border-color);
     color: var(--text-principal);
     border-radius: 4px;
-    margin-bottom: 25px;
-    font-family: 'Inter', sans-serif;
-    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
 }
 
-form input:focus, form textarea:focus {
+[data-theme="light"] form input,
+[data-theme="light"] form textarea,
+[data-theme="light"] form select {
+    background-color: #ffffff;
+    color: #111827;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
     border-color: var(--neon-verde);
-    outline: none;
-    box-shadow: 0 0 8px rgba(0, 255, 65, 0.2);
+    outline: 2px solid var(--neon-verde);
+    outline-offset: 2px;
 }
 
-/* Footer */
+.eroare {
+    color: #ef4444;
+    font-size: 0.9rem;
+    margin: -14px 0 16px 0;
+}
+
+.succes {
+    color: var(--neon-verde);
+    border: 1px solid var(--neon-verde);
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+dialog.lightbox {
+    margin: auto;
+    padding: 20px;
+    background: var(--bg-card);
+    color: var(--text-principal);
+    border: 1px solid var(--neon-verde);
+    border-radius: 8px;
+    max-width: 90vw;
+}
+
+dialog.lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+dialog.lightbox img {
+    max-width: 100%;
+    max-height: 75vh;
+    display: block;
+    margin-bottom: 12px;
+}
+
 footer {
     text-align: center;
     padding: 25px;
     background-color: #000;
     border-top: 1px solid var(--border-color);
     color: var(--text-secundar);
-    font-family: 'Share Tech Mono', monospace;
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
