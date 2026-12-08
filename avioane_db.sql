@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 09, 2026 at 09:55 PM
+-- Generation Time: Dec 08, 2026 at 10:02 AM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.5.12
 
@@ -74,6 +74,39 @@ INSERT INTO `exponat` (`id`, `nume`, `an`, `descriere`, `origine`, `imagine`, `i
 (11, 'Transponder', 1960, 'Panou frontal al unui transponder ATC setat pe codul squawk 4007. Include butoane mecanice robuste pentru modurile Standby (SBY), On, Altitudine și funcția de Identificare.', 'Europa', 'imagini/transponder.jpg', 1),
 (12, 'Înregistrator de zbor (FDR)', 1958, 'Sistem timpuriu A.R.L. Flight Memory (cutia neagră). Carcasa transparentă din panoul frontal expune plăcile electronice cu tranzistori și mecanismul de înregistrare.', 'Australia', 'imagini/fdr.jpg', 1);
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `mesaj`
+--
+
+CREATE TABLE `mesaj` (
+  `id` int(11) NOT NULL,
+  `nume` varchar(100) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `mesaj` text NOT NULL,
+  `creat_la` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `utilizator`
+--
+
+CREATE TABLE `utilizator` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `parola_hash` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `utilizator`
+--
+
+INSERT INTO `utilizator` (`id`, `username`, `parola_hash`) VALUES
+(1, 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+
 --
 -- Indexes for dumped tables
 --
@@ -92,6 +125,19 @@ ALTER TABLE `exponat`
   ADD KEY `id_categorie` (`id_categorie`);
 
 --
+-- Indexes for table `mesaj`
+--
+ALTER TABLE `mesaj`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `utilizator`
+--
+ALTER TABLE `utilizator`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -106,6 +152,18 @@ ALTER TABLE `categorie`
 --
 ALTER TABLE `exponat`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `mesaj`
+--
+ALTER TABLE `mesaj`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `utilizator`
+--
+ALTER TABLE `utilizator`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
